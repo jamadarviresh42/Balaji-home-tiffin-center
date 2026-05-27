@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Balaji Home Tiffin Center – Vijayawada</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --saffron: #C84B11;
+    --saffron-light: #F97316;
+    --saffron-pale: #FEF3EC;
+    --cream: #FFF8F0;
+    --cream-dark: #FDE8CC;
+    --brown-deep: #1A0A00;
+    --brown-mid: #5C3317;
+    --brown-soft: #9A6348;
+    --brown-muted: #C4A882;
+    --white: #ffffff;
+    --green-wa: #25D366;
+    --gold: #F59E0B;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--brown-deep);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,248,240,0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(200,75,17,0.1);
+    padding: 0 5%;
+  }
+  .nav-inner {
+    max-width: 1140px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 66px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .nav-logo span {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 17px; color: var(--brown-deep);
+    letter-spacing: -0.3px;
+  }
+  .nav-links { display: flex; gap: 4px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--brown-mid);
+    font-size: 13.5px; font-weight: 500;
+    padding: 6px 15px; border-radius: 20px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--saffron); color: #fff;
+  }
+  .nav-order-btn {
+    background: var(--saffron); color: #fff;
+    border: none; border-radius: 22px; padding: 9px 20px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .nav-order-btn:hover { opacity: 0.88; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 88vh;
+    background: linear-gradient(150deg, #FFF8F0 0%, #FEF0E0 55%, #FDE2C0 100%);
+    padding: 80px 5% 60px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .hero-blob {
+    position: absolute; border-radius: 50%;
+    pointer-events: none; opacity: 0.35;
+  }
+  .hero-blob-1 { width: 520px; height: 520px; background: radial-gradient(circle, #FDBA7455, transparent 70%); top: -120px; right: -100px; }
+  .hero-blob-2 { width: 300px; height: 300px; background: radial-gradient(circle, #FB923C44, transparent 70%); bottom: -80px; right: 200px; }
+  .hero-blob-3 { width: 180px; height: 180px; background: radial-gradient(circle, #F9731633, transparent 70%); top: 60px; left: -40px; }
+
+  .hero-inner {
+    max-width: 1140px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #FEF3C7; border-radius: 20px; padding: 5px 14px;
+    margin-bottom: 18px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge span { font-size: 12px; font-weight: 700; color: #92400E; }
+  h1.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px; font-weight: 900;
+    color: var(--brown-deep); line-height: 1.1;
+    letter-spacing: -1.5px; margin-bottom: 18px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1.hero-title em { color: var(--saffron); font-style: normal; }
+  .hero-desc {
+    font-size: 16px; color: var(--brown-mid); line-height: 1.75;
+    max-width: 430px; margin-bottom: 32px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-ctas {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--saffron); color: #fff;
+    border-radius: 30px; padding: 13px 26px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(200,75,17,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,75,17,0.38); }
+  .btn-wa {
+    background: var(--green-wa); color: #fff;
+    border-radius: 30px; padding: 13px 26px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.28);
+  }
+  .btn-wa:hover { transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 28px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .hero-stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--saffron);
+  }
+  .hero-stat-lbl { font-size: 11.5px; color: var(--brown-soft); font-weight: 500; }
+
+  /* food card grid */
+  .hero-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .food-card {
+    background: var(--white); border-radius: 18px;
+    padding: 20px 18px; border: 1px solid #F3E8DC;
+    box-shadow: 0 4px 18px rgba(200,75,17,0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .food-card:nth-child(even) { transform: translateY(18px); }
+  .food-card:hover { transform: translateY(-4px) !important; box-shadow: 0 10px 28px rgba(200,75,17,0.14); }
+  .food-card .fc-emoji { font-size: 42px; margin-bottom: 10px; }
+  .food-card .fc-name { font-weight: 600; font-size: 14px; color: var(--brown-deep); margin-bottom: 3px; }
+  .food-card .fc-sub { font-size: 12px; color: var(--brown-soft); margin-bottom: 10px; }
+  .food-card .fc-price { font-size: 18px; font-weight: 700; color: var(--saffron); }
+
+  /* ─── SECTION HEADER ─── */
+  .section-tag {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--saffron);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px; font-weight: 700;
+    color: var(--brown-deep); line-height: 1.2;
+  }
+
+  /* ─── MENU ─── */
+  #menu { padding: 90px 5%; background: var(--white); }
+  .menu-inner { max-width: 1140px; margin: 0 auto; }
+  .menu-header { text-align: center; margin-bottom: 40px; }
+  .filter-row {
+    display: flex; justify-content: center; gap: 8px;
+    flex-wrap: wrap; margin-bottom: 38px;
+  }
+  .filter-btn {
+    background: var(--saffron-pale); color: var(--saffron);
+    border: 1.5px solid var(--saffron); border-radius: 22px;
+    padding: 7px 18px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; text-transform: capitalize;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--saffron); color: #fff;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 18px;
+  }
+  .menu-item {
+    background: var(--cream); border-radius: 18px;
+    padding: 22px 18px; border: 1px solid #F3E8DC;
+    position: relative; overflow: hidden;
+    transition: transform 0.22s, box-shadow 0.22s;
+    cursor: default;
+  }
+  .menu-item:hover { transform: translateY(-5px); box-shadow: 0 10px 28px rgba(200,75,17,0.13); }
+  .menu-item .mi-emoji { font-size: 44px; margin-bottom: 12px; display: block; }
+  .menu-item .mi-name { font-weight: 600; font-size: 15px; color: var(--brown-deep); margin-bottom: 6px; }
+  .menu-item .mi-price { font-size: 20px; font-weight: 700; color: var(--saffron); }
+  .mi-tag {
+    position: absolute; top: 12px; right: 12px;
+    font-size: 10px; font-weight: 700;
+    border-radius: 8px; padding: 3px 9px; text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .tag-bestseller { background: #FEF3C7; color: #92400E; }
+  .tag-popular { background: #D1FAE5; color: #065F46; }
+  .tag-specialty { background: #EDE9FE; color: #5B21B6; }
+  .tag-must-try { background: #FEE2E2; color: #991B1B; }
+
+  .menu-info-strip {
+    display: flex; justify-content: center; gap: 0;
+    margin-top: 38px;
+    background: var(--cream); border-radius: 14px;
+    border: 1px solid #F3E8DC; overflow: hidden;
+  }
+  .mis-item {
+    flex: 1; text-align: center; padding: 16px 10px;
+    font-size: 13px; color: var(--brown-soft); font-weight: 500;
+    border-right: 1px solid #F3E8DC;
+  }
+  .mis-item:last-child { border-right: none; }
+  .mis-item strong { display: block; font-size: 15px; color: var(--saffron); font-weight: 700; margin-bottom: 2px; }
+
+  /* ─── SERVICES ─── */
+  #services {
+    padding: 90px 5%;
+    background: linear-gradient(160deg, var(--cream) 0%, var(--cream-dark) 100%);
+  }
+  .services-inner { max-width: 1140px; margin: 0 auto; }
+  .services-header { text-align: center; margin-bottom: 48px; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    margin-bottom: 28px;
+  }
+  .service-card {
+    background: var(--white); border-radius: 18px;
+    padding: 30px 24px; text-align: center;
+    border: 1px solid #F3E8DC;
+    box-shadow: 0 2px 10px rgba(200,75,17,0.06);
+    transition: transform 0.22s, box-shadow 0.22s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(200,75,17,0.12); }
+  .service-card .sc-icon { font-size: 42px; margin-bottom: 14px; }
+  .service-card .sc-name { font-weight: 600; font-size: 15px; color: var(--brown-deep); }
+
+  .info-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .info-card {
+    text-align: center; padding: 22px 14px;
+    background: var(--white); border-radius: 14px;
+    border: 1px solid #F3E8DC;
+  }
+  .info-card .ic-icon { font-size: 30px; margin-bottom: 10px; }
+  .info-card .ic-val { font-weight: 700; font-size: 15px; color: var(--saffron); }
+  .info-card .ic-sub { font-size: 12px; color: var(--brown-soft); margin-top: 2px; }
+
+  /* ─── REVIEWS ─── */
+  #reviews { padding: 90px 5%; background: var(--white); }
+  .reviews-inner { max-width: 1140px; margin: 0 auto; }
+  .reviews-header { text-align: center; margin-bottom: 48px; }
+  .rating-summary {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 10px;
+  }
+  .rating-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 900; color: var(--brown-deep); line-height: 1;
+  }
+  .rating-right small { font-size: 13px; color: var(--brown-soft); }
+  .stars { color: var(--gold); font-size: 18px; letter-spacing: 1px; }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+  }
+  .review-card {
+    background: var(--cream); border-radius: 18px;
+    padding: 26px; border: 1px solid #F3E8DC;
+    transition: transform 0.2s;
+  }
+  .review-card:hover { transform: translateY(-3px); }
+  .review-top {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 14px;
+  }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 14px; flex-shrink: 0;
+  }
+  .review-name { font-weight: 600; font-size: 14.5px; color: var(--brown-deep); }
+  .review-stars { font-size: 13px; color: var(--gold); margin-top: 2px; }
+  .review-date { font-size: 11.5px; color: var(--brown-muted); }
+  .review-text { font-size: 14px; color: var(--brown-mid); line-height: 1.65; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    padding: 90px 5% 80px;
+    background: linear-gradient(155deg, #1A0A00 0%, #3D1500 100%);
+    position: relative; overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,75,17,0.18), transparent 65%);
+    pointer-events: none;
+  }
+  .contact-inner { max-width: 1140px; margin: 0 auto; position: relative; }
+  .contact-header { text-align: center; margin-bottom: 56px; }
+  .contact-header .section-tag { color: #F97316; }
+  .contact-header .section-title { color: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+
+  .contact-info-list { list-style: none; }
+  .contact-info-list li {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .contact-info-list li:last-child { border-bottom: none; }
+  .ci-icon { font-size: 22px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+  .ci-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #F97316; margin-bottom: 3px;
+  }
+  .ci-val { font-size: 14px; color: #FDE8CC; line-height: 1.55; }
+
+  .contact-panel {
+    background: rgba(255,255,255,0.06); border-radius: 20px;
+    padding: 30px; border: 1px solid rgba(249,115,22,0.2);
+  }
+  .contact-panel h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--cream); margin-bottom: 22px;
+  }
+  .order-btns { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .order-btn {
+    display: block; text-align: center;
+    border-radius: 13px; padding: 15px 22px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .order-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .order-btn-call { background: var(--saffron); color: #fff; }
+  .order-btn-wa { background: var(--green-wa); color: #fff; }
+
+  .social-row { display: flex; gap: 10px; margin-top: 4px; }
+  .social-card {
+    flex: 1; background: rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 12px 10px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .social-card .s-icon { font-size: 20px; margin-bottom: 5px; }
+  .social-card .s-handle { font-size: 11px; color: #FDE8CC; font-weight: 500; }
+  .social-lbl {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #F97316; margin-bottom: 10px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0D0500; text-align: center; padding: 22px 5%;
+    font-size: 13px; color: var(--brown-soft);
+  }
+  footer a { color: var(--saffron); text-decoration: none; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    h1.hero-title { font-size: 38px; }
+    .hero-inner, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    .hero-cards { display: none; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .info-strip { grid-template-columns: repeat(2, 1fr); }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .section-title { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-icon">🏵️</div>
+      <span>Balaji Home Tiffins</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="active">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+919876543210" class="nav-order-btn">📞 Order Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-blob hero-blob-3"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <span>⭐</span>
+        <span>4.6 Rating · 248 Google Reviews</span>
+      </div>
+      <h1 class="hero-title">
+        Authentic<br>
+        <em>South Indian</em><br>
+        Breakfast
+      </h1>
+      <p class="hero-desc">
+        Fresh, hygienic and delicious tiffins made with authentic Andhra taste.
+        Dine-in, takeaway &amp; home delivery in Vijayawada since 2018.
+      </p>
+      <div class="hero-ctas">
+        <a href="tel:+919876543210" class="btn-primary">📞 Call to Order</a>
+        <a href="https://wa.me/919876543210" class="btn-wa">💬 WhatsApp</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-val">6 AM</div>
+          <div class="hero-stat-lbl">Opens Daily</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">10:30 PM</div>
+          <div class="hero-stat-lbl">Closes Daily</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">₹30+</div>
+          <div class="hero-stat-lbl">Starting Price</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">2018</div>
+          <div class="hero-stat-lbl">Established</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="food-card">
+        <div class="fc-emoji">🫓</div>
+        <div class="fc-name">Masala Dosa</div>
+        <div class="fc-sub">Crispy &amp; golden</div>
+        <div class="fc-price">₹70</div>
+      </div>
+      <div class="food-card">
+        <div class="fc-emoji">🍚</div>
+        <div class="fc-name">Ghee Idli</div>
+        <div class="fc-sub">Soft &amp; fluffy</div>
+        <div class="fc-price">₹50</div>
+      </div>
+      <div class="food-card">
+        <div class="fc-emoji">🌿</div>
+        <div class="fc-name">Pesarattu</div>
+        <div class="fc-sub">Green moong magic</div>
+        <div class="fc-price">₹80</div>
+      </div>
+      <div class="food-card">
+        <div class="fc-emoji">☕</div>
+        <div class="fc-name">Filter Coffee</div>
+        <div class="fc-sub">Strong &amp; aromatic</div>
+        <div class="fc-price">₹25</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-inner">
+    <div class="menu-header reveal">
+      <div class="section-tag">Our Menu</div>
+      <h2 class="section-title">Fresh Every Morning</h2>
+    </div>
+    <div class="filter-row reveal">
+      <button class="filter-btn active" data-filter="all">All Items</button>
+      <button class="filter-btn" data-filter="bestseller">Bestseller</button>
+      <button class="filter-btn" data-filter="popular">Popular</button>
+      <button class="filter-btn" data-filter="specialty">Specialty</button>
+      <button class="filter-btn" data-filter="must-try">Must Try</button>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <div class="menu-item reveal" data-tag="bestseller">
+        <span class="mi-tag tag-bestseller">Bestseller</span>
+        <span class="mi-emoji">🍚</span>
+        <div class="mi-name">Plain Idli</div>
+        <div class="mi-price">₹30</div>
+      </div>
+      <div class="menu-item reveal" data-tag="popular">
+        <span class="mi-tag tag-popular">Popular</span>
+        <span class="mi-emoji">🧈</span>
+        <div class="mi-name">Ghee Idli</div>
+        <div class="mi-price">₹50</div>
+      </div>
+      <div class="menu-item reveal" data-tag="bestseller">
+        <span class="mi-tag tag-bestseller">Bestseller</span>
+        <span class="mi-emoji">🫓</span>
+        <div class="mi-name">Masala Dosa</div>
+        <div class="mi-price">₹70</div>
+      </div>
+      <div class="menu-item reveal" data-tag="specialty">
+        <span class="mi-tag tag-specialty">Specialty</span>
+        <span class="mi-emoji">🌿</span>
+        <div class="mi-name">Pesarattu</div>
+        <div class="mi-price">₹80</div>
+      </div>
+      <div class="menu-item reveal" data-tag="popular">
+        <span class="mi-tag tag-popular">Popular</span>
+        <span class="mi-emoji">🍛</span>
+        <div class="mi-name">Poori Curry</div>
+        <div class="mi-price">₹60</div>
+      </div>
+      <div class="menu-item reveal" data-tag="">
+        <span class="mi-emoji">🥣</span>
+        <div class="mi-name">Upma</div>
+        <div class="mi-price">₹40</div>
+      </div>
+      <div class="menu-item reveal" data-tag="popular">
+        <span class="mi-tag tag-popular">Popular</span>
+        <span class="mi-emoji">🫕</span>
+        <div class="mi-name">Pongal</div>
+        <div class="mi-price">₹65</div>
+      </div>
+      <div class="menu-item reveal" data-tag="must-try">
+        <span class="mi-tag tag-must-try">Must Try</span>
+        <span class="mi-emoji">☕</span>
+        <div class="mi-name">Filter Coffee</div>
+        <div class="mi-price">₹25</div>
+      </div>
+      <div class="menu-item reveal" data-tag="">
+        <span class="mi-emoji">🍵</span>
+        <div class="mi-name">Tea</div>
+        <div class="mi-price">₹15</div>
+      </div>
+    </div>
+    <div class="menu-info-strip reveal">
+      <div class="mis-item"><strong>💳 UPI</strong>Payment Available</div>
+      <div class="mis-item"><strong>🏍️ Parking</strong>Bike Parking</div>
+      <div class="mis-item"><strong>🪑 40</strong>Seating Capacity</div>
+      <div class="mis-item"><strong>🛵 Delivery</strong>Home Delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-header reveal">
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-title">Our Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="sc-icon">🛵</div>
+        <div class="sc-name">Online Food Delivery</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-icon">🎉</div>
+        <div class="sc-name">Catering Orders</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-icon">👨‍👩‍👧‍👦</div>
+        <div class="sc-name">Family Seating</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-icon">📦</div>
+        <div class="sc-name">Parcel Facility</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-icon">🍱</div>
+        <div class="sc-name">Bulk Breakfast Orders</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-icon">🏢</div>
+        <div class="sc-name">Office Tiffin Supply</div>
+      </div>
+    </div>
+    <div class="info-strip" style="margin-top: 28px;">
+      <div class="info-card reveal">
+        <div class="ic-icon">🏆</div>
+        <div class="ic-val">Est. 2018</div>
+        <div class="ic-sub">7 Years of Taste</div>
+      </div>
+      <div class="info-card reveal">
+        <div class="ic-icon">⭐</div>
+        <div class="ic-val">4.6 / 5</div>
+        <div class="ic-sub">248 Reviews</div>
+      </div>
+      <div class="info-card reveal">
+        <div class="ic-icon">🚴</div>
+        <div class="ic-val">Home Delivery</div>
+        <div class="ic-sub">Fast &amp; Fresh</div>
+      </div>
+      <div class="info-card reveal">
+        <div class="ic-icon">📍</div>
+        <div class="ic-val">Vijayawada</div>
+        <div class="ic-sub">Near Bus Stand</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header reveal">
+      <div class="section-tag">What People Say</div>
+      <h2 class="section-title">Customer Reviews</h2>
+      <div class="rating-summary">
+        <div class="rating-big">4.6</div>
+        <div class="rating-right">
+          <div class="stars">★★★★★</div>
+          <small>Based on 248 Google Reviews</small>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-top">
+          <div class="review-author">
+            <div class="review-avatar">RK</div>
+            <div>
+              <div class="review-name">Ravi Kumar</div>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="review-date">2 days ago</div>
+        </div>
+        <p class="review-text">"Best dosa in Vijayawada! Crispy and perfectly spiced every single time. The chutney is unbeatable."</p>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-top">
+          <div class="review-author">
+            <div class="review-avatar">PS</div>
+            <div>
+              <div class="review-name">Priya Sharma</div>
+              <div class="review-stars">★★★★☆</div>
+            </div>
+          </div>
+          <div class="review-date">1 week ago</div>
+        </div>
+        <p class="review-text">"Affordable and tasty breakfast. Love the filter coffee – strong and aromatic. Great value for money!"</p>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-top">
+          <div class="review-author">
+            <div class="review-avatar">AR</div>
+            <div>
+              <div class="review-name">Anand Rao</div>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="review-date">2 weeks ago</div>
+        </div>
+        <p class="review-text">"Fast delivery and fresh food every single time. The ghee idli melts in your mouth. Highly recommended!"</p>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-top">
+          <div class="review-author">
+            <div class="review-avatar">DR</div>
+            <div>
+              <div class="review-name">Divya Reddy</div>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="review-date">3 weeks ago</div>
+        </div>
+        <p class="review-text">"Pesarattu is absolutely divine. Authentic Andhra taste that reminds me of home. Come here every weekend!"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-header reveal">
+      <div class="section-tag">Visit Us</div>
+      <h2 class="section-title">Get In Touch</h2>
+    </div>
+    <div class="contact-grid">
+      <ul class="contact-info-list">
+        <li class="reveal">
+          <span class="ci-icon">📍</span>
+          <div>
+            <div class="ci-label">Address</div>
+            <div class="ci-val">12-4-56, Near Bus Stand, Main Road<br>Vijayawada, Andhra Pradesh – 520001</div>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="ci-icon">📞</span>
+          <div>
+            <div class="ci-label">Phone</div>
+            <div class="ci-val"><a href="tel:+919876543210" style="color:#FDE8CC;text-decoration:none">+91 98765 43210</a></div>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="ci-icon">💬</span>
+          <div>
+            <div class="ci-label">WhatsApp</div>
+            <div class="ci-val"><a href="https://wa.me/919876543210" style="color:#FDE8CC;text-decoration:none">+91 98765 43210</a></div>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="ci-icon">✉️</span>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-val"><a href="mailto:balajihometiffins@gmail.com" style="color:#FDE8CC;text-decoration:none">balajihometiffins@gmail.com</a></div>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="ci-icon">🌐</span>
+          <div>
+            <div class="ci-label">Website</div>
+            <div class="ci-val">www.balajihometiffins.in</div>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="ci-icon">⏰</span>
+          <div>
+            <div class="ci-label">Opening Hours</div>
+            <div class="ci-val">6:00 AM – 10:30 PM · Open All Days</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="contact-panel reveal">
+        <h3>Quick Order</h3>
+        <div class="order-btns">
+          <a href="tel:+919876543210" class="order-btn order-btn-call">📞 Call Now to Order</a>
+          <a href="https://wa.me/919876543210" class="order-btn order-btn-wa">💬 Order via WhatsApp</a>
+        </div>
+        <div class="social-lbl">Follow Us</div>
+        <div class="social-row">
+          <div class="social-card">
+            <div class="s-icon">📸</div>
+            <div class="s-handle">@balajihometiffins</div>
+          </div>
+          <div class="social-card">
+            <div class="s-icon">👥</div>
+            <div class="s-handle">fb.com/balaji...</div>
+          </div>
+          <div class="social-card">
+            <div class="s-icon">▶️</div>
+            <div class="s-handle">Balaji Tiffins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Balaji Home Tiffin Center</strong> · 12-4-56, Near Bus Stand, Vijayawada, AP
+    &nbsp;·&nbsp; Owner: Srinivas Rao
+    &nbsp;·&nbsp; <a href="tel:+919876543210">+91 98765 43210</a>
+    &nbsp;·&nbsp; Made with ❤️ for authentic taste
+  </p>
+</footer>
+
+<script>
+  // ── Scroll reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // ── Nav active link on scroll ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+
+  // ── Menu filter ──
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.menu-item').forEach(item => {
+        const show = f === 'all' || item.dataset.tag === f;
+        item.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>
